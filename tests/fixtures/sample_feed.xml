@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>The Sample Cast</title>
+    <link>https://example.com/podcast</link>
+    <description>A demo podcast about nothing in particular.</description>
+    <language>en</language>
+    <itunes:author>Jane Doe</itunes:author>
+    <itunes:image href="https://example.com/cover.jpg"/>
+    <image>
+      <url>https://example.com/cover-legacy.jpg</url>
+      <title>The Sample Cast</title>
+      <link>https://example.com/podcast</link>
+    </image>
+    <item>
+      <title>Episode Two: The Sequel</title>
+      <pubDate>Tue, 08 Jul 2026 09:00:00 +0000</pubDate>
+      <description>The second episode, where more happens.</description>
+      <enclosure url="https://example.com/audio/ep2.mp3" length="20480000" type="audio/mpeg"/>
+      <itunes:duration>00:31:20</itunes:duration>
+      <itunes:episode>2</itunes:episode>
+      <guid>https://example.com/ep2</guid>
+    </item>
+    <item>
+      <title>Episode One: The Beginning</title>
+      <pubDate>Tue, 01 Jul 2026 09:00:00 +0000</pubDate>
+      <description>The first episode, where it all starts.</description>
+      <enclosure url="https://example.com/audio/ep1.mp3" length="15360000" type="audio/mpeg"/>
+      <itunes:duration>1800</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <guid>https://example.com/ep1</guid>
+    </item>
+  </channel>
+</rss>

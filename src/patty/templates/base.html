@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{ show.language or 'en' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ show.title }}{% endblock %}</title>
+    <meta name="description" content="{{ show.description }}">
+    <meta name="author" content="{{ show.author }}">
+    <link rel="alternate" type="application/rss+xml" title="{{ show.title }}" href="feed.xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        {% if show.cover_url %}
+        <img class="site-cover" src="{{ show.cover_url }}" alt="" width="120" height="120">
+        {% endif %}
+        <div class="site-heading">
+            <h1><a href="index.html" class="site-link">{{ show.title }}</a></h1>
+            {% if show.description %}<p class="site-description">{{ show.description }}</p>{% endif %}
+            {% if show.author %}<p class="site-author">by {{ show.author }}</p>{% endif %}
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <nav class="footer-nav">
+            {% if has_imprint %}<a href="imprint.html">Imprint</a>{% endif %}
+            {% if has_privacy %}<a href="privacy.html">Privacy</a>{% endif %}
+            <a href="feed.xml">RSS Feed</a>
+        </nav>
+        <p class="footer-copy">&copy; {{ year }}{% if show.author %} {{ show.author }}{% endif %}</p>
+    </footer>
+</body>
+</html>

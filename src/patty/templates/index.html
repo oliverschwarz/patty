@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <main>
+        <ul class="episode-list">
+        {% for episode in episodes %}
+            <li>
+                <article class="episode">
+                    <h2 class="episode-title">{{ episode.title }}</h2>
+                    <div class="episode-meta">
+                        {% if episode.number %}<span class="episode-number">Ep. {{ episode.number }}</span>{% endif %}
+                        <time datetime="{{ episode.published.isoformat() }}">{{ episode.published.strftime('%d %b %Y') }}</time>
+                        {% if episode.duration_formatted %}<span class="episode-duration">{{ episode.duration_formatted }}</span>{% endif %}
+                    </div>
+                    {% if episode.description %}<p class="episode-description">{{ episode.description }}</p>{% endif %}
+                    {% if episode.audio_filename %}
+                    <audio class="episode-audio" controls preload="none" src="{{ episode.audio_filename }}"></audio>
+                    {% endif %}
+                </article>
+            </li>
+        {% endfor %}
+        </ul>
+    </main>
+{% endblock %}
