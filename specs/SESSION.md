@@ -4,6 +4,19 @@ Read at the start of every session. Newest entry first.
 
 ---
 
+## 2026-07-12 — Architecture audit + session close
+
+- Pushed slice 1 to Codeberg (`origin/main`, fast-forward). Repo live.
+- Ran an **Architecture audit** (§7, dimension 1/6). Verdict: healthy seams, no rework.
+  Two findings filed to BACKLOG: local cover download (core "self-contained" invariant —
+  candidate next slice) and a malformed/empty-feed guard (`bozo`).
+- Captured a future direction in BACKLOG # Ideas: theming / multiple design options via
+  selectable template sources. Keeping the default simple for now.
+- **Next session starts here:** pick between the cover-download slice and the feed-guard
+  slice; audit rotation resumes at dimension 2/6 (Test Coverage).
+
+---
+
 ## 2026-07-12 — Slice 1: feed → static site (shipped)
 
 - Built the first vertical slice end-to-end, test-first (TDD): `patty <feed.xml> -o ./output`.
