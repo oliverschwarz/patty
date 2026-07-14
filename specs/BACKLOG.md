@@ -46,6 +46,37 @@ listeners get more value from richer episodes than from a built-in downloader.
   clutters git.
 - Validate output against W3C HTML/CSS validators as part of the test suite.
 
+### Distribution, packaging & release process
+
+Goal: make patty easy for non-CLI users — no manual venv/pip — and give it a proper,
+automated release process. **Decision: use Woodpecker CI** (Codeberg's shared, donation-
+funded Linux runners; lighter than Forgejo Actions, which is off on this repo). Big effort,
+decompose into slices. **Needs an ADR** — shifts `CLAUDE.md §4` from "pip + venv" to a
+bundled-distribution model.
+
+- **Ship a single-file `.pyz` bundle** (via `shiv`): bundles patty + its pure-Python deps
+  into one file, so users run `python3 patty.pyz feed.xml -o site` — no venv, no pip, no
+  internet. (Viable precisely because all deps are pure Python — protect that property.)
+  Secondary install path: document `pipx install` for a persistent `patty` command.
+- **Automated release pipeline (Woodpecker):** on a tag push (`v*`), build the pyz in a
+  clean `python` container, compute `SHA256SUMS`, and attach both to the Codeberg release —
+  so `git push --tags` alone produces a downloadable release. One-time setup split:
+  *user* enables the repo at `ci.codeberg.org` + generates a `RELEASE_TOKEN` secret;
+  *Claude* writes/commits the tested `.woodpecker.yml`.
+- **Per-release documentation:** auto-generate release notes / versioned docs as part of the
+  pipeline (e.g. from `CHANGELOG.md`), and publish a formal Codeberg Release per tag.
+- **Sign & verify the `.pyz` release** (stored recommendation, 2026-07-14): once the
+  automated `.pyz` build ships, add integrity + authenticity so users can trust the
+  download. Proportionate plan:
+  1. `SHA256SUMS` attached to every release *(integrity — must-have, free)*.
+  2. A **minisign** (Ed25519) signature + the public key pinned in the README
+     *(authenticity — low friction; verify with `minisign -V -P <key> -m patty.pyz`)*.
+  3. A "Verifying your download" section in the README documenting both checks.
+  4. Reproducible builds (pinned Python + deps) so the paranoid can rebuild-and-compare.
+  Note: a `.pyz` run via `python3` needs **no** paid code-signing certificate and dodges
+  macOS Gatekeeper (unlike a PyInstaller binary). Sigstore/SLSA provenance = later, if
+  patty gains a real audience.
+
 ### Test coverage (from 2026-07-14 audit)
 
 - Unit-test `Episode.duration_formatted` directly — especially the `≥1h` branch (`H:MM:SS`),

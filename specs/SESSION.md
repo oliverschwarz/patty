@@ -4,6 +4,22 @@ Read at the start of every session. Newest entry first.
 
 ---
 
+## 2026-07-14 — Brainstorm: usability & distribution (no code)
+
+- Explored making patty easier for non-CLI users. Surveyed distribution options by required
+  prerequisite: `.pyz` bundle (just `python3`), `uv run`/`pipx` (one small tool), PyInstaller
+  binary (nothing, even Python). Chose the **`.pyz` bundle** as the default path (viable
+  because all deps are pure Python) + `pipx` as secondary.
+- Went deep on automating it: **decided on Woodpecker CI** (Codeberg's donation-funded shared
+  runners; Forgejo Actions confirmed off on the repo, `has_actions:false`). Build pyz on tag →
+  checksum → attach to release. Covered the trust story (checksums + minisign; `.pyz` needs no
+  paid code-signing cert / dodges macOS Gatekeeper).
+- No code written — filed the whole effort under BACKLOG `# Later` →
+  "Distribution, packaging & release process" (decompose; needs an ADR shifting `§4`).
+- **Next:** shownotes (first content slice, no ADR needed); or pick up the distribution slice.
+
+---
+
 ## 2026-07-14 — Cleanup, v0.2.0 release + Slice 3: demo feed generator
 
 - **Cleanup:** moved demo data (`ai-at-testo/`, `output/`) OUTSIDE the repo to
