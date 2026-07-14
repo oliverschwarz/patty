@@ -87,6 +87,11 @@ Patty relies on well-established, widely-supported feed elements — core RSS 2.
 | Episode number | `<itunes:episode>` |
 | Audio | `<enclosure>` (copied from the input directory when present) |
 
+> **Not yet Podcasting 2.0.** Patty currently reads only core RSS 2.0 and the `itunes:`
+> namespace. It does **not** yet support the [Podcasting 2.0](https://podcasting2.org/)
+> `podcast:*` extensions — chapters, transcripts, persons, funding, value, and the rest.
+> Support for some of these is planned; see `specs/BACKLOG.md`.
+
 ### CLI options
 
 ```
