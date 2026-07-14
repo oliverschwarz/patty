@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "patty"
-version = "0.1.0"
+version = "0.2.0"
 description = "Render a static podcast website from an RSS feed"
 readme = "README.md"
 license = {text = "MIT"}

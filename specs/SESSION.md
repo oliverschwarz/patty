@@ -4,6 +4,31 @@ Read at the start of every session. Newest entry first.
 
 ---
 
+## 2026-07-14 — Slice 2: persistent audio player (progressive enhancement)
+
+- Tried patty on a real demo (`ai-at-testo/`, 5 episodes). Confirmed the cover doesn't
+  render because the feed points at a placeholder domain (`mypodcast.example.com`) — patty
+  references the cover URL verbatim and doesn't copy it locally yet. Sharpened the backlog
+  "fix the cover" item (agreed as a real upcoming slice).
+- **Flagged an architectural conflict before building:** porting Richard's JS player
+  collides with the `§4` "JavaScript-free" rule. Discussed and agreed to revise the rule to
+  *"JavaScript only as progressive enhancement, with a mandatory no-JS fallback."*
+- Brainstormed + spec'd the slice (`docs/superpowers/specs/2026-07-14-audio-player-design.md`).
+  Decided: link-to-mp3 baseline (chosen over native `<audio controls>` fallback for scale —
+  500+ episodes = 500+ media elements), full player port **minus** ~35 lines (dropped the
+  per-card glyph flip → CSS-only active highlight, dropped `data-src`, play-link-only click).
+- Built test-first (TDD): 4 new generator tests (play links, player region + script,
+  `player.js` copied, no native `<audio controls>`). **14 tests green, ruff clean.**
+- Verified in a real browser (headless): click plays the right file with no navigation
+  (`preventDefault`), seek + time + toggle + active highlight all work, no JS errors beyond
+  the known cover 404. Screenshot confirmed layout.
+- Docs updated: `§4` rule, `ADR-0003`, README (3 spots), CHANGELOG, version → **0.2.0**.
+- **Next session:** the 100+ episode demo generator (to stress the player at scale, likely
+  outside the repo — see backlog), then the cover fix. Audit rotation resumes at Test
+  Coverage (dimension 2/6).
+
+---
+
 ## 2026-07-12 — Architecture audit + session close
 
 - Pushed slice 1 to Codeberg (`origin/main`, fast-forward). Repo live.

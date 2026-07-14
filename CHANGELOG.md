@@ -4,6 +4,27 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-07-14
+
+### Added
+
+- Persistent "now playing" player bar with seek, elapsed/total time, and play/pause, backed
+  by a single shared audio element — playback continues while scrolling and scales to
+  hundreds of episodes.
+- `player.js`, copied into the output folder alongside the stylesheet.
+
+### Changed
+
+- Each episode now shows a play control that links directly to its audio file. With
+  JavaScript enabled, `player.js` upgrades these links into the shared player bar
+  (progressive enhancement); with JavaScript disabled, the links remain a working fallback.
+- Architectural rule (`CLAUDE.md §4`) revised from "JavaScript-free" to "JavaScript only as
+  progressive enhancement, with a mandatory no-JS fallback" (see ADR-0003).
+
+### Removed
+
+- The per-episode native `<audio controls>` player (replaced by the shared player bar).
+
 ## [0.1.0] - 2026-07-12
 
 ### Added

@@ -4,6 +4,31 @@ Lightweight ADRs. Newest first. Each: context → decision → consequences.
 
 ---
 
+## ADR-0003 — Persistent audio player, progressively enhanced
+
+**Status:** ACCEPTED (2026-07-14)
+
+**Context:** ADR-0002 chose a native `<audio controls>` per episode to keep v1 JavaScript-
+free. At scale (100–500+ episodes) that means one media element per episode, no "now
+playing" continuity, and a heavy repetitive UI. Richard already has a nicer single-player
+solution, but it requires JavaScript.
+
+**Decision:** Adopt Richard's persistent "now playing" bar (one shared `<audio>` element),
+ported and trimmed, as a **progressive enhancement**. The no-JS baseline is a plain link
+from each episode to its audio file; `player.js` intercepts those links and plays them in
+the bar. This revises `CLAUDE.md §4`: the rule changes from "JavaScript-free" to
+"JavaScript only as progressive enhancement, with a mandatory no-JS fallback." The
+per-episode `<audio controls>` from ADR-0002 is retired.
+
+**Consequences:** O(1) media elements regardless of episode count; playback survives
+scrolling. The site must always remain usable with JS disabled — every enhancement needs a
+working fallback. Trim vs. Richard: no per-card glyph flip (active episode shown via CSS
+only), no `data-src` (the link's `href` is the source), play-link-only click (not whole
+card). A per-episode cover thumbnail stays out (no per-episode cover in the data model —
+ADR-0001).
+
+---
+
 ## ADR-0002 — Mirror Richard's stack and single-page template
 
 **Status:** ACCEPTED (2026-07-12)

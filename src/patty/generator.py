@@ -10,6 +10,9 @@ from jinja2 import Environment, PackageLoader, select_autoescape
 from patty.models import Show
 from patty.parser import parse_feed
 
+# Static assets copied verbatim from the package into the output directory.
+STATIC_ASSETS = ("style.css", "player.js")
+
 
 def generate(
     feed_path: str | Path,
@@ -29,7 +32,7 @@ def generate(
 
     output_dir.mkdir(parents=True, exist_ok=True)
     _render_index(show, output_dir)
-    _write_stylesheet(output_dir)
+    _copy_static_assets(output_dir)
     _copy_audio(show, input_dir, output_dir)
     shutil.copy2(feed_path, output_dir / "feed.xml")
 
@@ -49,9 +52,12 @@ def _render_index(show: Show, output_dir: Path) -> None:
     (output_dir / "index.html").write_text(html, encoding="utf-8")
 
 
-def _write_stylesheet(output_dir: Path) -> None:
-    css = files("patty").joinpath("templates/style.css").read_text(encoding="utf-8")
-    (output_dir / "style.css").write_text(css, encoding="utf-8")
+def _copy_static_assets(output_dir: Path) -> None:
+    for name in STATIC_ASSETS:
+        content = (
+            files("patty").joinpath(f"templates/{name}").read_text(encoding="utf-8")
+        )
+        (output_dir / name).write_text(content, encoding="utf-8")
 
 
 def _copy_audio(show: Show, input_dir: Path, output_dir: Path) -> None:

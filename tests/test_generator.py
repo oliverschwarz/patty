@@ -28,23 +28,44 @@ def test_writes_index_with_show_and_episode_titles(input_dir, tmp_path):
     assert "Episode One: The Beginning" in html
 
 
-def test_index_has_native_audio_players(input_dir, tmp_path):
+def test_each_episode_has_a_play_link_to_its_audio(input_dir, tmp_path):
+    """Baseline (no-JS) control: a real link to the mp3 per episode."""
     out = tmp_path / "out"
     generate(input_dir / "feed.xml", out)
 
     html = (out / "index.html").read_text(encoding="utf-8")
-    assert "<audio" in html
-    assert "controls" in html
-    assert 'src="ep2.mp3"' in html
+    assert 'class="episode-play"' in html
+    assert 'href="ep2.mp3"' in html
+    assert 'href="ep1.mp3"' in html
 
 
-def test_output_has_no_javascript(input_dir, tmp_path):
+def test_index_has_persistent_player_bar_and_script(input_dir, tmp_path):
+    """Enhancement hooks: the shared player region and the script tag."""
     out = tmp_path / "out"
     generate(input_dir / "feed.xml", out)
 
     html = (out / "index.html").read_text(encoding="utf-8")
-    assert "<script" not in html.lower()
-    assert not (out / "player.js").exists()
+    assert 'id="player"' in html
+    assert 'id="audio"' in html
+    assert 'id="player-seek"' in html
+    assert '<script src="player.js"></script>' in html
+
+
+def test_copies_player_js(input_dir, tmp_path):
+    out = tmp_path / "out"
+    generate(input_dir / "feed.xml", out)
+
+    assert (out / "player.js").exists()
+
+
+def test_no_per_episode_native_audio_controls(input_dir, tmp_path):
+    """The old per-episode <audio controls> is gone; only the shared bar remains."""
+    out = tmp_path / "out"
+    generate(input_dir / "feed.xml", out)
+
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert "episode-audio" not in html
+    assert "controls" not in html
 
 
 def test_copies_audio_files(input_dir, tmp_path):

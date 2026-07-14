@@ -4,7 +4,8 @@ Patty turns a podcast **RSS feed** into a simple, self-contained **static websit
 Point it at the feed you exported from a hosting portal (Podigee, Spotify, a self-hosted
 WordPress, …) plus your episode audio files, and Patty renders an `index.html`, a
 stylesheet, and copies of your audio and feed into an output folder — ready to upload to
-any plain web server. No CMS, no database, no JavaScript.
+any plain web server. No CMS, no database. A tiny script powers the audio player — and the
+page works without it too: every episode links directly to its audio file.
 
 It is the mirror image of [Richard](../richard), which builds a site (and feed) from the
 ID3 tags in MP3 files. Patty starts from the feed instead.
@@ -42,8 +43,10 @@ patty my-podcast/feed.xml -o ./output
 
 This writes a self-contained static site to `./output/`:
 
-- `index.html` — the podcast page (episodes newest-first, each with a native audio player)
+- `index.html` — the podcast page (episodes newest-first; click any episode to play it in a
+  persistent player bar, with a plain audio link as a no-JavaScript fallback)
 - `style.css` — styles (retro palette, automatic light/dark)
+- `player.js` — the progressive-enhancement script for the player
 - `feed.xml` — a copy of your feed, still served for podcast apps
 - your audio files, copied over
 

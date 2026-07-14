@@ -62,9 +62,12 @@ Test framework:          pytest
 Linter / Formatter:      ruff
 Package manager:         pip + venv (editable install: pip install -e ".[dev]")
 Deploy target:           Static files (HTML/CSS + audio + RSS) uploaded to any web server
-Key architectural rules: Input = RSS feed; output = self-contained, JavaScript-free static
-                         site in a subfolder. Rely on established RSS 2.0 + itunes elements;
-                         no Podcasting 2.0 podcast:* extensions in v1.
+Key architectural rules: Input = RSS feed; output = self-contained static site in a
+                         subfolder. JavaScript is allowed only as progressive enhancement —
+                         a no-JS fallback must always be available, and the site must stay
+                         fully usable (browse + play audio) with JavaScript disabled. Rely
+                         on established RSS 2.0 + itunes elements; no Podcasting 2.0
+                         podcast:* extensions in v1.
 ```
 
 ---
