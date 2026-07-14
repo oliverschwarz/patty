@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `tools/make_demo_feed.py` — dev-only generator for large synthetic demo feeds (many
+  generated episodes over one shared audio file) to stress-test rendering and the player at
+  scale. Not part of the shipped `patty` CLI.
+
 ## [0.2.0] - 2026-07-14
 
 ### Added

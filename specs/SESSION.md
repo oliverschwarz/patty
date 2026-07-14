@@ -4,6 +4,29 @@ Read at the start of every session. Newest entry first.
 
 ---
 
+## 2026-07-14 — Cleanup, v0.2.0 release + Slice 3: demo feed generator
+
+- **Cleanup:** moved demo data (`ai-at-testo/`, `output/`) OUTSIDE the repo to
+  `~/dev/patty-project/`; tidied `.gitignore` (grouped, added `.DS_Store`); reworked the
+  README Usage section to teach the out-of-repo pattern.
+- **Released v0.2.0:** pushed `main` + tag `v0.2.0` to Codeberg; confirmed the auto zip /
+  tar.gz archives serve (HTTP 200). Formal Release drafted; publishing via the web UI once
+  the Releases repo-unit was enabled (Codeberg gotcha: hidden tab = unit disabled).
+- **Slice 3 (`tools/make_demo_feed.py`), test-first:** seeded RNG generates N episodes
+  (title with number, weekly date, random 15–75 min duration, one combinatorial-pool
+  sentence), all `<enclosure>`s pointing at one shared `episode.mp3`. Pure functions
+  (`build_feed` / `build_description`) + thin argparse wrapper for testability.
+- 5 new tests incl. a **parser-compatibility** test (generator output → patty's own
+  `parse_feed`) so the two can't drift. **19 tests green, ruff clean.**
+- **Mass-migration test:** generated 120 episodes (0.09 s), rendered with patty (1.4 s,
+  almost all of it the single 27 MB mp3 copy), newest-first (Ep. 120 → 1). Verified
+  in-browser that the delegated click plays even the last of 120 rows. `tools/README.md`
+  documents the workflow. Dev tooling → **no version bump** (logged under CHANGELOG
+  `[Unreleased]`).
+- **Next:** the cover fix (self-contained invariant); Test Coverage audit (§7, 2/6) still due.
+
+---
+
 ## 2026-07-14 — Slice 2: persistent audio player (progressive enhancement)
 
 - Tried patty on a real demo (`ai-at-testo/`, 5 episodes). Confirmed the cover doesn't
