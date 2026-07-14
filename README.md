@@ -26,22 +26,37 @@ pip install -e .
 
 ## Usage
 
-Put your exported RSS feed and its episode audio files in one directory:
+Patty (the tool) and your podcast (your content) are separate things. Install patty once,
+then keep each podcast — its feed and audio — in its own directory **anywhere on disk,
+outside the patty repo**. That keeps source code and content cleanly apart, and stops large
+audio files from cluttering the project.
+
+A recommended layout — patty's code in one place, your podcast projects in another:
 
 ```
-my-podcast/
-├── feed.xml
-├── ep1.mp3
-└── ep2.mp3
+~/dev/patty/                 # the tool (this repo)
+~/dev/patty-project/
+└── ai-at-testo/             # one podcast: feed + audio together
+    ├── feed.xml
+    ├── ep1.mp3
+    └── ep2.mp3
 ```
 
-Then run:
+Activate the virtual environment once per shell (from anywhere, using its full path), then
+run patty against your feed — input and output can be any paths you like:
 
 ```bash
-patty my-podcast/feed.xml -o ./output
+source ~/dev/patty/venv/bin/activate
+
+patty ~/dev/patty-project/ai-at-testo/feed.xml -o ~/dev/patty-project/ai-at-testo-site
 ```
 
-This writes a self-contained static site to `./output/`:
+- The positional argument is the path to your feed.
+- `-o` is where the finished site is written (the folder is created if it doesn't exist).
+- Audio files are read from the feed's own directory by default; pass `--input-dir` if your
+  audio lives somewhere else.
+
+This writes a self-contained static site to the output folder:
 
 - `index.html` — the podcast page (episodes newest-first; click any episode to play it in a
   persistent player bar, with a plain audio link as a no-JavaScript fallback)
@@ -50,7 +65,9 @@ This writes a self-contained static site to `./output/`:
 - `feed.xml` — a copy of your feed, still served for podcast apps
 - your audio files, copied over
 
-Open `output/index.html` in a browser, or upload the whole folder to any server.
+Open the output folder's `index.html` in a browser (e.g.
+`open ~/dev/patty-project/ai-at-testo-site/index.html`), or upload the whole folder to any
+web server.
 
 ### What Patty reads from the feed
 

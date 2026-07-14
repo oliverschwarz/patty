@@ -1,11 +1,21 @@
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
 .eggs/
 build/
 dist/
+
+# Virtual environments
 venv/
 .venv/
+
+# Tooling caches
 .pytest_cache/
 .ruff_cache/
+
+# Generated site output (keep demo input/output outside the repo — see README)
 output/
+
+# macOS
+.DS_Store
